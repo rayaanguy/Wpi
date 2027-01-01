@@ -1,7 +1,7 @@
 let api = "https://api.github.com/users/";
-let fetch = document.createElement("script");
-fetch.src="`https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js%60"
-fetch.integerity =`ha512-DZqqY3PiOvTP9HkjIWgjO6ouCbq+dxqWoJZ/Q+zPYNHmlnI2dQnbJ5bxAHpAMw+LXRm4D72EIRXzvcHQtE8/VQ==`
+let script = document.createElement("script");
+fetch.src = "https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js";
+script.integrity =`ha512-DZqqY3PiOvTP9HkjIWgjO6ouCbq+dxqWoJZ/Q+zPYNHmlnI2dQnbJ5bxAHpAMw+LXRm4D72EIRXzvcHQtE8/VQ==`
 ;
 fetch.crossOrigin = "anonymous" ;
 document.head.appendChild(fetch);
@@ -32,7 +32,7 @@ axios(api+name)
           const userCard = (user) => {
             let id = user.name || user.login;
             let info = user.bio 
-            ? <p>${user.bio}</p>`':'
+            ? <p>${user.bio}</p>` : "";
             let cardElement = ` <div class="card"><div> <img src = "${user.avatar_url}"
             alt="${user.name}" class="avatar"></div>
               <div class="user-info">
@@ -52,8 +52,8 @@ const repoCardFunction = (repos) => {
   let reposElement = document.getElementbyId(
     "repos"
   ):
-  for (let i=0 : i<5 && i<< repos.length; i++ ){
-    let repo = repow[i];
+  for (let i=0 : i<5 && i< repos.length; i++ ){
+    let repo = repos[i];
             let repoEl = document.createElement("a");
         repoEl.classList.add("repo");
         repoEl.href = repo.html_url;
