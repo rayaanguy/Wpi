@@ -1,16 +1,16 @@
 let api = "https://api.github.com/users/";
 let script = document.createElement("script");
-fetch.src = "https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js";
-script.integrity =`ha512-DZqqY3PiOvTP9HkjIWgjO6ouCbq+dxqWoJZ/Q+zPYNHmlnI2dQnbJ5bxAHpAMw+LXRm4D72EIRXzvcHQtE8/VQ==`
+script.src = "https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js";
+script.integrity =`sha512-DZqqY3PiOvTP9HkjIWgjO6ouCbq+dxqWoJZ/Q+zPYNHmlnI2dQnbJ5bxAHpAMw+LXRm4D72EIRXzvcHQtE8/VQ==`
 ;
-fetch.crossOrigin = "anonymous" ;
-document.head.appendChild(fetch);
+script.crossOrigin = "anonymous" ;
+document.head.appendChild(script);
 let main = 
-  document.getElementbyId("main") ;
+  document.getElementById("main") ;
 let inputForm =
-  document.getElementbyId("userinput");
+  document.getElementById("userinput");
 let inputBox=
-  document.getElementById("inputbox");
+  document.getElementById("inputBox");
 const userGetFunction = (name) => {
 axios(api+name) 
   .then((response) => {
@@ -32,7 +32,7 @@ axios(api+name)
           const userCard = (user) => {
             let id = user.name || user.login;
             let info = user.bio 
-            ? <p>${user.bio}</p>` : "";
+            ? `<p>${user.bio}</p>` : "";
             let cardElement = ` <div class="card"><div> <img src = "${user.avatar_url}"
             alt="${user.name}" class="avatar"></div>
               <div class="user-info">
@@ -46,13 +46,13 @@ axios(api+name)
 </div>`;
 main.innerHTML = cardElement}
 const errorFunction = (error) => {
-  let cardHTML =` <div class="card"> <h1>${error}</h1></div>';'
+  let cardHTML =` <div class="card"> <h1>${error}</h1></div>`;
               main.innerHTML = cardHTML }
 const repoCardFunction = (repos) => {
-  let reposElement = document.getElementbyId(
+  let reposElement = document.getElementById(
     "repos"
-  ):
-  for (let i=0 : i<5 && i< repos.length; i++ ){
+  );
+  for (let i=0; i<5 && i< repos.length; i++ ){
     let repo = repos[i];
             let repoEl = document.createElement("a");
         repoEl.classList.add("repo");
@@ -66,16 +66,3 @@ inputForm.addEventListener("submit", (e) => {
     if (user) {
         userGetFunction(user);
         inputBox.value = "";}})
-      
-  }
-}
-              
-}
-          }
-        )})
-        )
-      }
-
-    }
-  }
-}
